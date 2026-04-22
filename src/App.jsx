@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Moon, Sun, Mail, Phone, ChevronRight, Stethoscope, Activity, 
+import {
+  Moon, Sun, Mail, Phone, ChevronRight, Stethoscope, Activity,
   Heart, Award, ChevronDown, CheckCircle2, Menu, X, Linkedin, Github
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-
+import ananya from './ananya.jpeg';
 const App = () => {
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -67,7 +67,7 @@ const App = () => {
         {/* Mobile Menu Overlay */}
         <AnimatePresence>
           {isMenuOpen && (
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
@@ -75,9 +75,9 @@ const App = () => {
             >
               <div className="container py-6 flex flex-col gap-4">
                 {sections.map((s) => (
-                  <a 
-                    key={s.id} 
-                    href={`#${s.id}`} 
+                  <a
+                    key={s.id}
+                    href={`#${s.id}`}
                     onClick={() => setIsMenuOpen(false)}
                     className="text-lg font-medium py-2 border-b border-gray-50 dark:border-gray-800"
                   >
@@ -91,14 +91,14 @@ const App = () => {
       </nav>
 
       {/* Hero Section */}
-      <section id="home" className="pt-32 pb-16 md:pt-48 md:pb-32 overflow-hidden relative">
-        <div className="absolute top-0 right-0 w-full md:w-1/3 h-64 md:h-full bg-teal-50 dark:bg-teal-900/10 -z-10 rounded-b-[50px] md:rounded-l-[100px] opacity-50" />
+      <section id="home" className="pt-28 pb-12 md:pt-48 md:pb-32 overflow-hidden relative">
+        <div className="absolute top-0 right-0 w-full md:w-1/3 h-[600px] md:h-full bg-teal-50 dark:bg-teal-900/10 -z-10 rounded-b-[50px] md:rounded-l-[100px] opacity-40 md:opacity-50" />
         <div className="container grid md:grid-cols-2 gap-12 items-center">
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="text-center md:text-left px-2"
+            className="text-center md:text-left"
           >
             <span className="inline-block px-4 py-1 rounded-full bg-teal-100 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 text-xs md:text-sm font-semibold mb-4 md:mb-6">
               Future Physiotherapist
@@ -119,16 +119,16 @@ const App = () => {
             </div>
           </motion.div>
 
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative px-4"
+            className="relative"
           >
-            <div className="relative z-10 rounded-3xl overflow-hidden border-4 md:border-8 border-white dark:border-gray-800 shadow-2xl aspect-[4/5] max-w-sm mx-auto group">
-              <img 
-                src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?q=80&w=1000&auto=format&fit=crop" 
-                alt="Aananya Sharma" 
+            <div className="relative z-10 rounded-3xl overflow-hidden border-2 md:border-8 border-white dark:border-gray-800 shadow-2xl aspect-[4/5] max-w-[280px] md:max-w-sm mx-auto group">
+              <img
+                src={ananya}
+                alt="Aananya Sharma"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -139,7 +139,7 @@ const App = () => {
       </section>
 
       {/* About Section */}
-      <section id="about" className="bg-gray-50 dark:bg-gray-800/50 py-20">
+      <section id="about" className="bg-gray-50 dark:bg-gray-800/50 pt-12 pb-20 md:py-24">
         <div className="container">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <motion.div
@@ -147,33 +147,33 @@ const App = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
-               <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center md:text-left">Professional Summary</h2>
-               <div className="space-y-6">
-                 <p className="text-gray-600 dark:text-gray-400 text-lg text-center md:text-left">
-                   Bachelor of Physiotherapy (BPT) graduate from St. Andrews College of Physiotherapy. Specialized in evidence-based rehabilitation techniques to restore mobility and health.
-                 </p>
-                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                   {[
-                     { icon: <Stethoscope size={20} />, text: "Patient Assessment" },
-                     { icon: <Activity size={20} />, text: "Therapeutic Planning" },
-                     { icon: <Award size={20} />, text: "Clinical Excellence" },
-                     { icon: <Heart size={20} />, text: "Compassionate Care" }
-                   ].map((item, index) => (
-                     <div key={index} className="flex items-center gap-3 p-4 bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700">
-                       <span className="text-teal-600 dark:text-teal-400">{item.icon}</span>
-                       <span className="font-medium text-sm">{item.text}</span>
-                     </div>
-                   ))}
-                 </div>
-               </div>
+              <h2 className="text-3xl md:text-4xl font-bold mb-4 md:mb-8 text-center md:text-left">Professional Summary</h2>
+              <div className="space-y-6">
+                <p className="text-gray-600 dark:text-gray-400 text-lg text-center md:text-left">
+                  Bachelor of Physiotherapy (BPT) graduate from St. Andrews College of Physiotherapy. Specialized in evidence-based rehabilitation techniques to restore mobility and health.
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {[
+                    { icon: <Stethoscope size={20} />, text: "Patient Assessment" },
+                    { icon: <Activity size={20} />, text: "Therapeutic Planning" },
+                    { icon: <Award size={20} />, text: "Clinical Excellence" },
+                    { icon: <Heart size={20} />, text: "Compassionate Care" }
+                  ].map((item, index) => (
+                    <div key={index} className="flex items-center gap-3 p-4 bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700">
+                      <span className="text-teal-600 dark:text-teal-400">{item.icon}</span>
+                      <span className="font-medium text-sm">{item.text}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </motion.div>
-            
+
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-12 md:pt-0">
               <div className="space-y-4">
                 <div className="bg-teal-600 h-48 rounded-3xl flex flex-col justify-end p-6 text-white relative overflow-hidden group">
-                   <h3 className="text-2xl font-bold z-10">BPT</h3>
-                   <p className="text-teal-100 text-sm z-10">St. Andrews College</p>
-                   <Activity className="absolute -top-4 -right-4 w-24 h-24 text-teal-400 opacity-20 group-hover:rotate-12 transition-transform" />
+                  <h3 className="text-2xl font-bold z-10">BPT</h3>
+                  <p className="text-teal-100 text-sm z-10">St. Andrews College</p>
+                  <Activity className="absolute -top-4 -right-4 w-24 h-24 text-teal-400 opacity-20 group-hover:rotate-12 transition-transform" />
                 </div>
                 <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 h-32 rounded-3xl flex items-center justify-center p-6 text-center">
                   <p className="font-semibold text-gray-500">Quick Learner</p>
@@ -181,12 +181,12 @@ const App = () => {
               </div>
               <div className="space-y-4 pt-8 md:pt-12">
                 <div className="border border-teal-600/30 h-32 rounded-3xl flex items-center justify-center p-6 text-center">
-                   <p className="font-semibold text-teal-600">Detail Oriented</p>
+                  <p className="font-semibold text-teal-600">Detail Oriented</p>
                 </div>
                 <div className="bg-dark h-48 rounded-3xl flex flex-col justify-end p-6 text-white relative overflow-hidden group">
-                   <h3 className="text-2xl font-bold z-10">Intern</h3>
-                   <p className="opacity-70 text-sm z-10">Physiotherapy</p>
-                   <Stethoscope className="absolute -top-4 -right-4 w-24 h-24 text-white opacity-10 group-hover:rotate-12 transition-transform" />
+                  <h3 className="text-2xl font-bold z-10">Intern</h3>
+                  <p className="opacity-70 text-sm z-10">Physiotherapy</p>
+                  <Stethoscope className="absolute -top-4 -right-4 w-24 h-24 text-white opacity-10 group-hover:rotate-12 transition-transform" />
                 </div>
               </div>
             </div>
@@ -220,7 +220,7 @@ const App = () => {
                 tags: ['Respiratory', 'Chest Physio', 'Vitals']
               }
             ].map((exp, index) => (
-              <motion.div 
+              <motion.div
                 key={index}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -273,7 +273,7 @@ const App = () => {
               { title: 'Clinical Logic', items: ['Reasoning', 'Planning', 'Evidence Based'] },
               { title: 'Academic Focus', items: ['Frozen Shoulder', 'ACL Injury', 'Case Studies'] }
             ].map((skill, index) => (
-              <motion.div 
+              <motion.div
                 key={index}
                 whileHover={{ y: -8 }}
                 className="p-8 bg-gray-800/40 rounded-3xl border border-gray-700 hover:border-teal-500/50 transition-all group"
@@ -313,7 +313,7 @@ const App = () => {
               </a>
             </div>
           </div>
-          
+
           <div className="mt-16 flex flex-col md:flex-row justify-between items-center gap-8 text-gray-500 px-4">
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 bg-teal-600 rounded-lg flex items-center justify-center text-white font-bold text-sm brand">AS</div>
